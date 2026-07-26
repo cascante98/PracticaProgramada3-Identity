@@ -1,0 +1,6 @@
+﻿bin/
+obj/
+.vs/
+*.user
+run.err.log
+run.out.log

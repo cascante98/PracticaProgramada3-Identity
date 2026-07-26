@@ -1,0 +1,26 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <span class="navbar-text text-white me-3">
+        @User.Identity?.Name
+        @if (User.IsInRole("Administrador"))
+        {
+            <span class="badge bg-warning text-dark ms-1">Admin</span>
+        }
+        else
+        {
+            <span class="badge bg-light text-dark ms-1">Cliente</span>
+        }
+    </span>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+        <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>
+    </form>
+}
+else
+{
+    <a class="btn btn-sm btn-outline-light me-2" asp-controller="Account" asp-action="Login">Entrar</a>
+    <a class="btn btn-sm btn-light" asp-controller="Account" asp-action="Register">Registrarse</a>
+}
